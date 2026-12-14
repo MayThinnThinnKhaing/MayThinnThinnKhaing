@@ -89,7 +89,35 @@ I'm currently pursuing a **Master of Information Technology (Data Mining & Artif
 
 ## 📌 Featured Projects
 
-> Enterprise projects I've led or contributed to throughout my career.
+# HR Web Portal AI Integration (design notes)
+
+AI features I added to an HR web app during my IT internship at Brunton (NZ) Ltd.
+This repo has design notes only. The company's source code and data are not included.
+
+## Features
+| Feature | What it does |
+|---|---|
+| HR chat assistant | Floating chat box that answers from a company knowledge file and says when it is unsure |
+| Smart task | Turns one sentence into a pre-filled Create Task form |
+| Offboarding helper | Drafts a checklist, exit-interview questions or an email |
+| HR Insights | Rule-based alerts plus a short AI summary (prototype on sample data) |
+
+## Design principles
+1. **Draft only.** A person reviews and saves. Nothing is sent automatically.
+2. **Code decides facts.** Dates, priorities and alerts come from Go code. The model only writes the wording.
+3. **Data minimisation.** No names, salaries, bank or IRD details go to the model.
+4. **Local model.** Ollama with llama3.2 runs in-house, so there is no third party and no API cost.
+5. **Same authentication** as the rest of the API on every AI endpoint.
+6. **Untrusted output.** AI text is shown as plain text in React, never as HTML.
+
+## Stack
+Go (Beego), React (Vite), Ollama (llama3.2), Thunder Client for API testing.
+
+## Flow
+Browser → authenticated POST /api/v1/ai/* → Go service builds the prompt →
+Ollama (localhost) → Go validates and cleans the output → JSON response.
+
+## Enterprise projects I've led or contributed to throughout my career.
 
 | Project | Description | Technologies |
 |---|---|---|
