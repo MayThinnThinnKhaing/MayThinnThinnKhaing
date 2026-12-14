@@ -117,6 +117,39 @@ Go (Beego), React (Vite), Ollama (llama3.2), Thunder Client for API testing.
 Browser → authenticated POST /api/v1/ai/* → Go service builds the prompt →
 Ollama (localhost) → Go validates and cleans the output → JSON response.
 
+# Payroll Automation Tools (design notes)
+
+I built during my IT internship to cut manual work in a payroll bureau's weekly pay run. 
+
+## Problem
+Timesheets scanned PDFs or paper copies. Someone has to read them, key the hours into the payroll system, check them against approvals, and tick each employee on the pay run. Each step is repetitive and error-prone.
+
+## Tool 1: Timesheet-to-import tool (Python)
+Turns a week of Excel or PDF timesheets into payroll import files.
+
+**How it works**
+1. The script reads each file. 
+2. Each timesheet is mapped to a payroll category, for example ordinary hours, overtime (additional hours), sick leave, annual leave and public holiday worked.
+3. Employees are read according to their payroll setting:
+   - Casual staff: all time worked is read.
+   - Salary staff: only exceptions (overtime, other hours, public holidays, sick leave).   
+4. The tool reads employee and pay-category data from the payroll system through its API. 
+
+**Output**
+| File | Purpose |
+|---|---|
+| Main timesheet import CSV | Hours to import |
+| Exceptions CSV | Everything a person must look at, checked first |
+
+## Tool 2: Manual timesheet extraction and comparison
+
+1. **Extract:** a batch file runs a local AI model that reads the PDFs and writes employee, date, start/lunch/finish times, leave and totals into Excel.
+2. **Compare:** after refreshing the data, a comparison report checks the AI-extracted records against the approved timesheet records in the payroll system.
+
+## Tech stack
+Python · Excel / VBA · Power Automate (desktop flows) · local AI model for PDF extraction · payroll platform API · CSV import formats
+
+
 ## Enterprise projects I've led or contributed to throughout my career.
 
 | Project | Description | Technologies |
